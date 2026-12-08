@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="تبدیل فایل صوتی به متن با هوش مصنوعی و پشتیبانی از زبان فارسی و چندین زبان دیگر">
+
+  <title>Voice AI | تبدیل صدا به متن</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-content">
+
+      <a href="#" class="brand">
+        <span class="brand-icon">◉</span>
+        <span>Voice<span class="brand-highlight">AI</span></span>
+      </a>
+
+      <div class="header-status">
+        <span class="status-dot"></span>
+        آماده پردازش
+      </div>
+
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <section class="hero">
+      <div class="hero-badge">
+        <span>✦</span>
+        قدرت گرفته از هوش مصنوعی
+      </div>
+
+      <h1>
+        صدایت را به
+        <span>متن تبدیل کن</span>
+      </h1>
+
+      <p class="hero-description">
+        فایل صوتی خود را بارگذاری کن و در چند لحظه متن دقیق آن را دریافت کن.
+        پشتیبانی از فارسی و زبان‌های مختلف با تشخیص خودکار زبان.
+      </p>
+    </section>
+
+    <section class="workspace">
+
+      <div class="section-heading">
+        <div>
+          <h2>فایل صوتی خود را انتخاب کن</h2>
+          <p>فایل موردنظر را بارگذاری یا اینجا رها کن.</p>
+        </div>
+
+        <span class="file-limit">حداکثر ۲۵ مگابایت</span>
+      </div>
+
+      <div class="upload-area" id="uploadArea">
+
+        <input
+          type="file"
+          id="audioFile"
+          accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.flac,.mp4,.mpeg,.mpga"
+          hidden
+        >
+
+        <div class="upload-icon">↑</div>
+
+        <h3>فایل صوتی را اینجا رها کن</h3>
+
+        <p>یا برای انتخاب فایل از دستگاه خود کلیک کن</p>
+
+        <button type="button" class="secondary-button" id="selectFileBtn">
+          انتخاب فایل
+        </button>
+
+        <div class="supported-formats">
+          MP3 · WAV · M4A · OGG · FLAC · WEBM
+        </div>
+
+      </div>
+
+      <div class="selected-file hidden" id="selectedFile">
+
+        <div class="file-icon">♫</div>
+
+        <div class="file-information">
+          <strong id="fileName">نام فایل</strong>
+          <span id="fileSize">حجم فایل</span>
+        </div>
+
+        <button
+          type="button"
+          class="remove-file"
+          id="removeFileBtn"
+          aria-label="حذف فایل"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <div class="settings-row">
+
+        <div class="setting-information">
+          <span class="setting-icon">◎</span>
+          <div>
+            <strong>زبان فایل صوتی</strong>
+            <p>زبان به‌صورت خودکار تشخیص داده می‌شود.</p>
+          </div>
+        </div>
+
+        <span class="auto-detect">تشخیص خودکار</span>
+
+      </div>
+
+      <button
+        type="button"
+        class="primary-button"
+        id="transcribeBtn"
+        disabled
+      >
+        <span>✦</span>
+        تبدیل صدا به متن
+      </button>
+
+      <div class="progress-section hidden" id="progressSection">
+
+        <div class="progress-heading">
+          <span id="progressText">در حال پردازش فایل صوتی...</span>
+          <span class="loading-spinner"></span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-bar"></div>
+        </div>
+
+        <p>لطفاً تا پایان پردازش صفحه را نبند.</p>
+
+      </div>
+
+      <div class="error-message hidden" id="errorMessage"></div>
+
+    </section>
+
+    <section class="result-section hidden" id="resultSection">
+
+      <div class="result-header">
+        <div>
+          <h2>متن استخراج‌شده</h2>
+          <p>متن زیر قابل ویرایش است.</p>
+        </div>
+
+        <span class="result-badge">تکمیل شد</span>
+      </div>
+
+      <textarea
+        id="transcriptText"
+        class="transcript-text"
+        placeholder="متن تبدیل‌شده اینجا نمایش داده می‌شود..."
+        spellcheck="false"
+      ></textarea>
+
+      <div class="result-footer">
+
+        <span id="wordCount">۰ کلمه</span>
+
+        <div class="result-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="copyBtn"
+          >
+            کپی متن
+          </button>
+
+          <button
+            type="button"
+            class="download-button"
+            id="downloadBtn"
+          >
+            دانلود TXT
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="features">
+
+      <div class="feature-card">
+        <span class="feature-icon">🌐</span>
+        <h3>چندزبانه</h3>
+        <p>پشتیبانی از زبان فارسی و زبان‌های مختلف.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3>سریع و هوشمند</h3>
+        <p>تبدیل فایل صوتی با موتور هوش مصنوعی.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">✎</span>
+        <h3>متن قابل ویرایش</h3>
+        <p>امکان اصلاح، کپی و ذخیره متن خروجی.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Voice AI</span>
+      <span>ابزار هوشمند تبدیل صدا به متن</span>
+    </div>
+  </footer>
+
+</body>
+</html>

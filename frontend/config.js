@@ -8,7 +8,7 @@ window.VOICE_AI_CONFIG = {
   // آدرس Cloudflare Worker
   // پس از ساخت Backend این مقدار را جایگزین کن.
 
-  API_URL: "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev",
+  API_URL: "https://spring-tree-ea0b.so-sayyahi.workers.dev",
 
   // حداکثر حجم فایل صوتی (25 MB)
   MAX_FILE_SIZE: 25 * 1024 * 1024,
